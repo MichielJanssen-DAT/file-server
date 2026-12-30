@@ -23,6 +23,10 @@ updates:
         update-types:
           - "patch"
           - "minor"
+    ignore:
+      # Keep the Java runtime in the images on the JDK version the project builds with
+      - dependency-name: "eclipse-temurin"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: "github-actions"
     directory: "/"
